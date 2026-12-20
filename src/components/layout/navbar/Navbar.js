@@ -1,0 +1,201 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useSelector, useDispatch } from "react-redux";
+import ThemeToggle from "@/components/theme/ThemeToggle";
+import {
+    Search,
+    Heart,
+    ShoppingCart,
+    Menu,
+    X,
+    User
+} from "lucide-react";
+
+export default function Navbar() {
+
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [ mobileSearchOpen, setMobileSearchOpen ] = useState( false );
+    const [search, setSearch] = useState("");
+
+    const router = useRouter();
+
+    const dispatch = useDispatch();
+
+    // Get cart items from Redux
+    const cartItems = useSelector((state) => state.cart.items);
+
+    
+
+    // Calculate total cart quantity
+    const cartCount = cartItems.reduce(
+        (total, item) => total + (item.quantity || 1),
+        0
+    );
+
+
+    // Handle search submission
+    const handleSearch = (e) => {
+        e.preventDefault();
+
+        if (!search.trim()) return;
+
+        router.push(`/products?q=${encodeURIComponent(search.trim())}`);
+
+        setSearch("");
+    };
+
+    const navLinks = [
+        { name: "Home", href: "/" },
+        { name: "Shop", href: "/products" },
+        { name: "Categories", href: "/#categories" },
+        { name: "Deals", href: "/#deals" },
+    ];
+
+    return (
+        <header className="min-w-full sticky top-0 z-50 bg-white text-neutral-200 md:px-6 border-b border-neutral-400 dark:bg-neutral-800">
+
+            <div className="container mx-auto">
+
+                {/* Main Navbar */}
+                <div className="w-full flex h-20 items-center justify-between gap-2 max-sm:pr-3">
+
+                    {/* Logo */}
+                    <Link
+                        href="/"
+                        className="shrink-0 text-2xl font-bold tracking-tight text-blue-600 pl-4"
+                    >
+                        Tech<span className="text-neutral-900 dark:text-neutral-200">Zone.</span>
+                    </Link>
+
+                    {/* Desktop Navigation */}
+                    <nav className="hidden items-center gap-6 lg:flex">
+                        {navLinks.map((link) => (
+                            <Link
+                                key={link.name}
+                                href={link.href}
+                                className="text-sm font-medium text-neutral-800 transition-colors dark:text-neutral-200 hover:text-blue-600"
+                            >
+                                {link.name}
+                            </Link>
+                        ))}
+                    </nav>
+
+                    {/* Desktop Search */}
+                    <form
+                        onSubmit={handleSearch}
+                        className="hidden max-w-md flex-1 items-center rounded-full border border-neutral-200 bg-neutral-50 px-4 focus-within:border-blue-500 sm:flex"
+                    >
+                        <Search size={18} className="text-neutral-400" />
+
+                        <input
+                            type="search"
+                            placeholder="Search electronics..."
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            className="w-full px-3 py-2.5 text-black text-sm outline-none"
+                        />
+                    </form>
+
+                    {/* Action Icons */}
+                    <div className="flex shrink-0 items-center gap-4">
+
+                        <Link
+                            href="/wishlist"
+                            aria-label="Wishlist"
+                            className="text-neutral-800 transition-colors dark:text-neutral-200 hover:text-blue-600"
+                        >
+                            <Heart size={21} />
+                        </Link>
+
+                        <Link
+                            href="/cart"
+                            aria-label="Shopping cart"
+                            className="relative text-neutral-800 transition-colors hover:text-blue-600 dark:text-neutral-200"
+                        >
+                            <ShoppingCart size={22} />
+
+                            {cartCount > 0 && (
+                                <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1 text-xs font-semibold text-white">
+                                    {cartCount}
+                                </span>
+                            )}
+                        </Link>
+
+                        <button
+                            aria-label="search"
+                            className="text-neutral-700 transition-colors hover:text-blue-600 dark:text-neutral-200  sm:hidden"
+                            onClick={() => setMobileSearchOpen( prev => !prev )}
+                        >
+                            <Search size={21} />
+                        </button>
+
+
+                        <Link
+                            href="/wishlist"
+                            aria-label="Wishlist"
+                            className="text-neutral-700 transition-colors dark:text-neutral-200 hover:text-blue-600"
+                        >
+                            <User size={21} className="mr-2" />
+                        </Link>
+
+                        <ThemeToggle />
+
+                        {/* Mobile Menu Button */}
+                        <button
+                            type="button"
+                            onClick={() => setIsMenuOpen(!isMenuOpen)}
+                            aria-label="Toggle navigation menu"
+                            aria-expanded={isMenuOpen}
+                            className="text-neutral-700 lg:hidden"
+                        >
+                            {isMenuOpen ? (
+                                <X size={24} className="p-0.5 bg-red-500 text-white rounded border-0" />
+                            ) : (
+                                <Menu size={24} />
+                            )}
+                        </button>
+
+                    </div>
+                </div>
+
+                {/* Mobile Search */}
+                <form
+                    onSubmit={handleSearch}
+                    className={`top-0 mb-3 flex items-center rounded-full border border-neutral-200 bg-neutral-50 px-4 mx-2 ${ mobileSearchOpen ? "flex":"hidden" }`}
+                >
+                    <Search size={18} className="text-neutral-400" />
+
+                    <input
+                        type="search"
+                        placeholder="Search electronics..."
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        className="w-full bg-transparent px-3 py-2.5 text-sm outline-none text-black"
+                    />
+                </form>
+
+                {/* Mobile Navigation */}
+                {isMenuOpen && (
+                    <nav className="absolute left-0 bg-white w-full flex flex-col gap-1 border-t border-neutral-100 py-3 lg:hidden">
+
+                        {navLinks.map((link) => (
+                            <Link
+                                key={link.name}
+                                href={link.href}
+                                onClick={() => setIsMenuOpen(false)}
+                                className="rounded-lg px-3 py-3 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-blue-600"
+                            >
+                                {link.name}
+                            </Link>
+                        ))}
+
+                    </nav>
+                )}
+
+            </div>
+        </header>
+    );
+}

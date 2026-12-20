@@ -1,5 +1,10 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import StoreProvider from "@/redux/storeProvider";
+import { Suspense } from "react";
+import Navbar from "@/components/layout/navbar/Navbar";
+import { useSelector } from "react-redux";
+import ThemeProvider from "@/context/theme/ThemeProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,12 +22,22 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased light`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <Suspense fallback={"Loading..."}>
+          <ThemeProvider>
+            <StoreProvider>
+              <Navbar />
+              { children }
+            </StoreProvider>
+          </ThemeProvider>
+        </Suspense>
+      </body>
     </html>
   );
 }
