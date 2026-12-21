@@ -50,8 +50,7 @@ export default function Navbar() {
     const navLinks = [
         { name: "Home", href: "/" },
         { name: "Shop", href: "/products" },
-        { name: "Categories", href: "/#categories" },
-        { name: "Deals", href: "/#deals" },
+        { name: "Contact Us", href: "/contact" }
     ];
 
     return (
@@ -134,7 +133,7 @@ export default function Navbar() {
 
 
                         <Link
-                            href="/wishlist"
+                            href="/account"
                             aria-label="Wishlist"
                             className="text-neutral-700 transition-colors dark:text-neutral-200 hover:text-blue-600"
                         >
@@ -192,7 +191,7 @@ export default function Navbar() {
                             </Link>
                         ))}
 
-                        <div className="text-neutral-800 p-3 flex justify-between items-center dark:bg-neutral-800 dark:text-neutral-200">
+                        <div className="text-neutral-800 p-3 flex justify-between items-center dark:bg-neutral-800 dark:text-neutral-200 max-sm:text-sm">
                             <span>Change Theme</span>
                             <ThemeToggle classes="sm:hidden" />
                         </div>

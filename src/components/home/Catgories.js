@@ -137,17 +137,17 @@ export default function Categories() {
     return (
         <section
             id="categories"
-            className="bg-white py-10 dark:bg-neutral-800 dark:text-white"
+            className="py-10 bg-neutral-50 dark:bg-neutral-800 dark:text-white"
         >
 
             <div className="mx-auto container px-6">
 
                 {/* Section Heading */}
-                <div className="mb-8 flex items-center justify-between">
+                <div className="mb-4 flex items-center justify-between">
 
                     <div className="space-y-2">
 
-                        <h1 className="text-4xl font-bold text-neutral-800 dark:text-white">
+                        <h1 className="text-2xl sm:text-4xl font-bold text-neutral-800 dark:text-white">
                             Categories
                         </h1>
 

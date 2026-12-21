@@ -28,7 +28,7 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased light`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col dark:bg-neutral-800">
         <Suspense fallback={"Loading..."}>
           <ThemeProvider>
             <StoreProvider>

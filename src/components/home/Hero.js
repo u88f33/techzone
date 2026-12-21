@@ -4,7 +4,7 @@ import { ArrowRight, Truck, ShieldCheck, Headphones } from "lucide-react";
 
 export default function Hero() {
     return (
-        <section className="bg-slate-50 dark:bg-neutral-800 dark:text-white">
+        <section className="bg-neutral-50 dark:bg-neutral-800 dark:text-white">
 
             <div className="container mx-auto grid items-center gap-10 px-4 sm:px-10 py-14 md:grid-cols-2 md:py-16">
 
