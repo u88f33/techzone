@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import Navbar from "@/components/layout/navbar/Navbar";
 import { useSelector } from "react-redux";
 import ThemeProvider from "@/context/theme/ThemeProvider";
+import Footer from "@/components/layout/footer/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -34,6 +35,7 @@ export default function RootLayout({ children }) {
             <StoreProvider>
               <Navbar />
               { children }
+              <Footer />
             </StoreProvider>
           </ThemeProvider>
         </Suspense>

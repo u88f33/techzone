@@ -36,7 +36,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900">
 
-      <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
+      <div className="container mx-auto py-12 px-6">
 
         {/* Main Footer */}
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -54,17 +54,17 @@ export default function Footer() {
 
             {/* Social Links */}
             <div className="mt-5 flex items-center gap-3">
-              <a href="#" aria-label="Facebook"
+              <a href="#Facebook" aria-label="Facebook"
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-neutral-600 shadow-sm transition hover:bg-blue-600 hover:text-white dark:bg-neutral-800 dark:text-neutral-300">
                 <FaFacebookF />
               </a>
 
-              <a href="#" aria-label="Instagram"
+              <a href="#Instagram" aria-label="Instagram"
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-neutral-600 shadow-sm transition hover:bg-blue-600 hover:text-white dark:bg-neutral-800 dark:text-neutral-300">
                 <FaInstagram />
               </a>
 
-              <a href="#" aria-label="Twitter"
+              <a href="#Twitter" aria-label="Twitter"
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-neutral-600 shadow-sm transition hover:bg-blue-600 hover:text-white dark:bg-neutral-800 dark:text-neutral-300">
                 <BsTwitterX />
               </a>
