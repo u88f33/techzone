@@ -141,7 +141,7 @@ export default function Navbar() {
                             <User size={21} className="mr-2" />
                         </Link>
 
-                        <ThemeToggle />
+                        <ThemeToggle classes="max-sm:hidden" />
 
                         {/* Mobile Menu Button */}
                         <button
@@ -179,18 +179,23 @@ export default function Navbar() {
 
                 {/* Mobile Navigation */}
                 {isMenuOpen && (
-                    <nav className="absolute left-0 bg-white w-full flex flex-col gap-1 border-t border-neutral-100 py-3 lg:hidden">
+                    <nav className="absolute left-0 bg-white w-full flex flex-col border-t border-neutral-700 lg:hidden">
 
                         {navLinks.map((link) => (
                             <Link
                                 key={link.name}
                                 href={link.href}
                                 onClick={() => setIsMenuOpen(false)}
-                                className="rounded-lg px-3 py-3 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-blue-600"
+                                className="p-3 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-blue-600 dark:bg-neutral-800 dark:text-neutral-200"
                             >
                                 {link.name}
                             </Link>
                         ))}
+
+                        <div className="text-neutral-800 p-3 flex justify-between items-center dark:bg-neutral-800 dark:text-neutral-200">
+                            <span>Change Theme</span>
+                            <ThemeToggle classes="sm:hidden" />
+                        </div>
 
                     </nav>
                 )}
