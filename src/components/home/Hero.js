@@ -77,7 +77,7 @@ export default function Hero() {
                 </div>
 
                 {/* Hero Image */}
-                <div className="relative flex items-center justify-center max-sm:hidden">
+                <div className="relative flex items-center justify-center max-md:hidden">
 
                     <div className="absolute h-72 w-72 rounded-full bg-blue-100 blur-3xl sm:h-96 sm:w-96" />
 

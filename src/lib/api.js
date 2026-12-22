@@ -34,3 +34,24 @@ export async function searchProducts(query) {
     `/products/search?q=${encodeURIComponent(query)}`
   );
 }
+
+// Get featured electronics products
+export async function getFeaturedProducts() {
+  const categories = [
+    "smartphones",
+    "laptops",
+    "tablets",
+    "mobile-accessories",
+  ];
+
+
+  const results = await Promise.all(
+    categories.map((category) =>
+      getProductsByCategory(category)
+    )
+  );
+
+  return results
+    .flatMap((result) => result.products)
+    .slice(0, 4);
+}

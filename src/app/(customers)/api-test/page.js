@@ -1,6 +1,6 @@
 "use client";
 
-import { getAllProducts, getProductById, getProductsByCategory, searchProducts } from '@/lib/api';
+import { getAllProducts, getFeaturedProducts } from '@/lib/api';
 import React, { useEffect, useState } from 'react'
 
 function ApiTestPage() {
@@ -9,21 +9,15 @@ function ApiTestPage() {
     const [ productRecord, setProductRecord ] = useState( {} );
 
     useEffect( () => {
-        async function data() {
-            try {
-                const product = await searchProducts( "iphone" );
-                setProductRecords( product );
-            } catch ( err ) {
-                console.log( `Error in API test: ${ err }` );
-            }
-
+        async function show() {
+            const response = await fetch('https://dummyjson.com/products/categories')
+            const result = await response.json();
+            return result;
         }
-        
-        data();
+        console.log( show() );
     }, [] )
     
     
-    console.log( productRecords );
 
     return (
         <div>
@@ -32,4 +26,4 @@ function ApiTestPage() {
     )
 }
 
-export default ApiTestPage
+export default ApiTestPage;
