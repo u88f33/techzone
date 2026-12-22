@@ -40,6 +40,11 @@ export async function searchProducts(query) {
   );
 }
 
+// Get all available product categories
+export async function getAllCategories() {
+  return fetchData("/products/category-list");
+}
+
 // Get featured electronics products
 export async function getFeaturedProducts() {
   const categories = [
