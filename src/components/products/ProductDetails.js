@@ -149,7 +149,7 @@ export default function ProductDetails({ product }) {
               <span className="text-neutral-300">|</span>
 
               <span className="text-sm text-neutral-500 dark:text-neutral-400">
-                {product.stock > 0 ? "In Stock" : "Out of Stock"}
+                {product.stock > 0 ? <span className="text-blue-600">In Stock</span> : <span className="text-red-600">Out of Stock</span>}
               </span>
 
             </div>
@@ -231,8 +231,8 @@ export default function ProductDetails({ product }) {
                     disabled={quantity <= 1}
                     aria-label="Decrease quantity"
                     className="p-3 text-neutral-600 transition
-                      hover:bg-neutral-100 disabled:opacity-40
-                      dark:text-neutral-300 dark:hover:bg-neutral-800"
+                    hover:bg-neutral-100 disabled:opacity-40
+                    dark:text-neutral-300 dark:hover:bg-neutral-800"
                   >
                     <Minus size={16} />
                   </button>
@@ -248,8 +248,8 @@ export default function ProductDetails({ product }) {
                     disabled={quantity >= product.stock}
                     aria-label="Increase quantity"
                     className="p-3 text-neutral-600 transition
-                      hover:bg-neutral-100 disabled:opacity-40
-                      dark:text-neutral-300 dark:hover:bg-neutral-800"
+                    hover:bg-neutral-100 disabled:opacity-40
+                    dark:text-neutral-300 dark:hover:bg-neutral-800"
                   >
                     <Plus size={16} />
                   </button>
