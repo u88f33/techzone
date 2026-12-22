@@ -2,13 +2,18 @@ const API_URL = "https://dummyjson.com";
 
 // Reusable fetch function
 async function fetchData(endpoint) {
-  const response = await fetch(`${API_URL}${endpoint}`);
+  try {
+    const response = await fetch(`${API_URL}${endpoint}`);
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch data");
+    if (!response.ok) {
+      throw new Error("Failed to fetch data");
+    }
+
+    return response.json();
+  } catch ( err ) {
+    console.log( `Error: ${ err }` );
+    return err;
   }
-
-  return response.json();
 }
 
 // Get all products

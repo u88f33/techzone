@@ -1,5 +1,6 @@
 import ProductDetails from "@/components/products/ProductDetails";
 import { getProductById } from "@/lib/api";
+import { notFound } from 'next/navigation';
 import Link from "next/link";
 
 export default async function Page( { params } ) {
