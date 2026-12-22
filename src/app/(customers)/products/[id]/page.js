@@ -1,15 +1,22 @@
-"use client";
-
+import ProductDetails from "@/components/products/ProductDetails";
+import { getProductById } from "@/lib/api";
 import Link from "next/link";
-import { useParams } from "next/navigation";
 
-export default function SingleProduct() {
-    const { id } = useParams();
+export default async function Page( { params } ) {
+    const { id } = await params;
+    
+    let product;
+
+    try {
+        product = await getProductById( id );
+
+    } catch ( err ) {
+
+    }
 
     return (
         <>
-            <h1 className="text-4xl text-red-500">Product: { id }</h1>
-            <Link href={"/"} className="cursor-pointer">Home</Link>
+            <ProductDetails product={product} />
         </>
     )
 }

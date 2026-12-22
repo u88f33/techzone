@@ -10,12 +10,13 @@ function ApiTestPage() {
 
     useEffect( () => {
         async function show() {
-            const response = await fetch('https://dummyjson.com/products/categories')
-            const result = await response.json();
-            return result;
+            const response = await getAllProducts();
+            
+            console.log( response );
         }
-        console.log( show() );
-    }, [] )
+
+        show();
+    } )
     
     
 
