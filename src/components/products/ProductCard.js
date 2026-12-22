@@ -13,31 +13,36 @@ function ProductCard({ product }) {
               key={product.id}
               className="group overflow-hidden rounded-xl border border-neutral-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-neutral-700 dark:bg-neutral-800"
             >
-                <Link href={`/products/${ product.id }`}>
+                <div>
                     {/* Product Image */}
                     <div className="relative aspect-square overflow-hidden bg-neutral-100 dark:bg-neutral-800">
 
                         <Image
-                        src={product.thumbnail}
-                        alt={product.title}
-                        fill
-                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover transition duration-500 group-hover:scale-105"
+                          src={product.thumbnail}
+                          alt={product.title}
+                          fill
+                          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
+                          className="object-cover transition duration-500 group-hover:scale-105"
                         />
 
                         {/* Wishlist Button */}
                         <button
-                        type="button"
-                        aria-label={`Add ${product.name} to wishlist`}
-                        className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-neutral-700 shadow-sm transition hover:bg-red-50 hover:text-red-500"
+                          type="button"
+                          aria-label={`Add ${product.name} to wishlist`}
+                          className="absolute right-3 top-3 z-900 flex h-9 w-9 items-center justify-center rounded-full bg-white text-neutral-700 shadow-sm transition cursor-pointer hover:bg-red-50 hover:text-red-500"
                         >
                         <Heart size={18} />
                         </button>
                         <div className="absolute flex inset-0 bg-neutral-900/70 items-center transition duration-200 justify-center w-full invisible group-hover:visible">
-                            <button className="bg-white px-4 py-2 text-sm font-medium rounded-xl hover:bg-blue-600 hover:text-white duration-200 cursor-pointer">View Details</button>
+                            <Link
+                              href={`/products/${product.id}`} 
+                              className="bg-white px-4 py-2 text-sm font-medium rounded-xl hover:bg-blue-600 hover:text-white duration-200 cursor-pointer"
+                            >
+                            View Details
+                            </Link>
                         </div>
                     </div>
-                </Link>
+                </div>
 
               {/* Product Information */}
               <div className="p-3 sm:p-4">

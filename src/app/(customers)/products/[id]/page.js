@@ -4,14 +4,18 @@ import Link from "next/link";
 
 export default async function Page( { params } ) {
     const { id } = await params;
-    
+
     let product;
 
     try {
-        product = await getProductById( id );
+        product = await getProductById(id);
+    } catch (error) {
+        console.error("Product fetching error:", error);
+        notFound();
+    }
 
-    } catch ( err ) {
-
+    if (!product || !product.id) {
+        notFound();
     }
 
     return (
