@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import PriceFilter from '@/components/products/PriceFilter';
 import {
     Filter,
@@ -10,13 +10,25 @@ import {
     X,
     Check,
 } from "lucide-react";
+import MobileFilterSidebar from "./MobileFilterSidebar";
 
 export default function CategoriesFilter({
     categories = [],
     selectedCategory = "",
     selectedSort = "",
 }) {
+
     const router = useRouter();
+
+    const searchParams = useSearchParams();
+
+    const [minPrice, setMinPrice] = useState(
+        searchParams.get("minPrice") || ""
+    );
+
+    const [maxPrice, setMaxPrice] = useState(
+        searchParams.get("maxPrice") || ""
+    );
 
     const [showSidebar, setShowSidebar] = useState(false);
     const [showSortMenu, setShowSortMenu] = useState(false);
@@ -47,9 +59,41 @@ export default function CategoriesFilter({
         updateURL(event.target.value, selectedSort);
     }
 
-    // Apply mobile category filter
+    function mobileFilterByPrice() {
+        const params = new URLSearchParams(searchParams.toString());
+
+        if (minPrice !== "") {
+            params.set("minPrice", minPrice);
+        } else {
+            params.delete("minPrice");
+        }
+
+        if (maxPrice !== "") {
+            
+            let maxPriceVal = Number( maxPrice );
+            let minPriceVal = Number( minPrice );
+
+            if ( minPriceVal > maxPriceVal ) {
+                setMaxPrice( "" );
+                alert( "Maximum price must be smaller than Minimum price" );
+                return false;
+            }
+
+            params.set("maxPrice", maxPrice);
+
+        } else {
+            params.delete("maxPrice");
+        }
+
+        router.push(`/products?${params.toString()}`);
+    }
+
+    // Apply mobile category and Price filter
     function handleApplyFilter() {
         updateURL(category, selectedSort);
+        if ( minPrice || maxPrice ) {
+            mobileFilterByPrice();
+        }
         setShowSidebar(false);
     }
 
@@ -75,12 +119,12 @@ export default function CategoriesFilter({
             {/* Desktop Filter */}
             <div className="mb-8 hidden rounded-xl dark:border-neutral-700 dark:bg-neutral-800 sm:block">
 
-                <div className="flex gap-3">
-                    <div className="bg-neutral-100 border border-neutral-300 p-4 rounded-xl">
+                <div className="grid grid-cols-4 gap-3 items-start">
+                    <div className="relative rounded-xl">
                         <div className="w-full">
                             <label
                                 htmlFor="category-filter"
-                                className="mb-2 block text-sm font-medium text-neutral-700 dark:text-neutral-300"
+                                className="mb-3 block text-sm font-medium text-neutral-700 dark:text-neutral-300"
                             >
                                 Select Category
                             </label>
@@ -90,7 +134,7 @@ export default function CategoriesFilter({
                                     id="category-filter"
                                     value={selectedCategory}
                                     onChange={handleCategoryChange}
-                                    className="w-full cursor-pointer appearance-none rounded-lg border border-neutral-300 bg-white px-4 py-3 pr-10 text-sm text-neutral-800 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-neutral-600 dark:bg-neutral-900 dark:text-white"
+                                    className="w-full cursor-pointer appearance-none rounded-lg border border-neutral-300 bg-white px-4 py-1.5 pr-10 text-sm text-neutral-800 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-neutral-600 dark:bg-neutral-900 dark:text-white"
                                 >
                                     <option value="">All Products</option>
 
@@ -109,18 +153,18 @@ export default function CategoriesFilter({
                         </div>
                     </div>
 
-                    <div className="bg-neutral-100 border border-neutral-300 p-4 rounded-xl flex items-center justify-center">
+                    <div className="flex">
 
                         <div className="w-full relative">
                             <label
                                 htmlFor="category-filter"
-                                className="mb-2 block text-sm font-medium text-neutral-700 dark:text-neutral-300"
+                                className="mb-3 block text-sm font-medium text-neutral-700 dark:text-neutral-300"
                             >
                                 Sort by Price
                             </label>
                             <button
                                 onClick={() => setShowSortMenu(prev => !prev)}
-                                className="flex relative w-full items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-blue-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
+                                className="flex relative w-full items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-1.5 text-sm font-medium text-neutral-800 transition hover:border-blue-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
                             >
                                 <ArrowUpDown size={18} className="text-blue-600" />
                                 Price
@@ -130,7 +174,7 @@ export default function CategoriesFilter({
                             {/** Desktop Sory by Price Option */}
                             {
                                 showSortMenu && 
-                                <div className="absolute w-70 top-full left-0 z-10 bg-white p-1 border border-neutral-400 rounded-md">
+                                <div className="absolute w-full h-auto top-full left-0 z-10 bg-white p-1 border border-neutral-400 rounded-md">
                                 {
                                     sortOptions.map((option) => (
                                         <button
@@ -214,90 +258,20 @@ export default function CategoriesFilter({
             </div>
 
             {/* Mobile Filter Sidebar */}
-            {showSidebar && (
-                <div className="fixed inset-0 z-300 sm:hidden">
-
-                    {/* Overlay */}
-                    <div
-                        onClick={() => setShowSidebar(false)}
-                        className="absolute inset-0 bg-black/50"
-                    />
-
-                    {/* Sidebar */}
-                    <aside className="absolute right-0 top-0 z-4000 flex h-full w-[85%] max-w-sm flex-col bg-white shadow-xl dark:bg-neutral-900">
-
-                        {/* Sidebar Header */}
-                        <div className="flex items-center justify-between border-b border-neutral-200 p-5 dark:border-neutral-700">
-
-                            <h2 className="text-lg font-semibold text-neutral-900 dark:text-white">
-                                Filter Products
-                            </h2>
-
-                            <button
-                                onClick={() => setShowSidebar(false)}
-                                aria-label="Close filter sidebar"
-                                className="rounded-lg p-2 text-neutral-500 transition hover:bg-neutral-100 dark:hover:bg-neutral-800"
-                            >
-                                <X size={22} />
-                            </button>
-                        </div>
-
-                        {/* Sidebar Content */}
-                        <div className="flex-1 p-5">
-
-                            <label
-                                htmlFor="mobile-category-filter"
-                                className="mb-2 block text-sm font-medium text-neutral-700 dark:text-neutral-300"
-                            >
-                                Select Category
-                            </label>
-
-                            <div className="relative">
-
-                                <select
-                                    id="mobile-category-filter"
-                                    value={category}
-                                    onChange={(event) => setCategory(event.target.value)}
-                                    className="w-full cursor-pointer appearance-none rounded-lg border border-neutral-300 bg-white px-4 py-3 pr-10 text-sm text-neutral-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
-                                >
-                                    <option value={''}>All Products</option>
-
-                                    {categories.map((item) => (
-                                        <option key={item} value={item}>
-                                            {item.replaceAll("-", " ").replace(/\b\w/g, char => char.toUpperCase())}
-                                        </option>
-                                    ))}
-                                </select>
-
-                                <ChevronDown
-                                    size={20}
-                                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-blue-600"
-                                />
-
-                            </div>
-                        </div>
-
-                        {/* Sidebar Footer */}
-                        <div className="flex gap-3 border-t border-neutral-200 p-5 dark:border-neutral-700">
-
-                            <button
-                                onClick={() => setCategory("")}
-                                className="flex-1 rounded-lg border border-neutral-300 px-4 py-3 text-sm font-medium text-neutral-700 dark:border-neutral-700 dark:text-white"
-                            >
-                                Reset
-                            </button>
-
-                            <button
-                                onClick={handleApplyFilter}
-                                className="flex-1 rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
-                            >
-                                Apply Filter
-                            </button>
-
-                        </div>
-                    </aside>
-                </div>
-            )}
+            {  
+                showSidebar && 
+                <MobileFilterSidebar
+                    categories={categories}
+                    category={category}
+                    setShowSidebar={setShowSidebar}
+                    setCategory={setCategory}
+                    handleApplyFilter={handleApplyFilter}
+                    minPrice={minPrice}
+                    maxPrice={maxPrice}
+                    setMinPrice={setMinPrice}
+                    setMaxPrice={setMaxPrice}
+                />
+            }
         </>
     );
 }

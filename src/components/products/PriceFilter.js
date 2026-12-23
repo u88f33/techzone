@@ -58,17 +58,17 @@ export default function PriceFilter() {
   }
 
   return (
-    <div className="space-y-4">
-      <h3 className="font-semibold">Filter by Price</h3>
+    <div className="space-x-2 col-span-2">
+      <h3 className="text-sm font-medium text-neutral-700 mb-3">Filter by Price</h3>
 
-      <div className="flex gap-3">
+      <div className="flex items-start gap-3">
         <input
           type="number"
           min="0"
           placeholder="Min price"
           value={minPrice}
           onChange={(e) => ( Number(e.target.value) > -1 )? setMinPrice(e.target.value) : setMinPrice("")}
-          className="w-full rounded-lg border border-neutral-300 bg-transparent px-3 py-2 outline-none focus:border-blue-500 dark:border-neutral-700"
+          className="w-full rounded-lg border text-sm border-neutral-300 bg-transparent px-3 py-1.5 outline-none focus:border-blue-500 dark:border-neutral-700"
         />
 
         <input
@@ -77,25 +77,26 @@ export default function PriceFilter() {
           placeholder="Max price"
           value={maxPrice}
           onChange={(e) => ( Number(e.target.value) > -1 )? setMaxPrice(e.target.value) : setMaxPrice("")}
-          className="w-full rounded-lg border border-neutral-300 bg-transparent px-3 py-2 outline-none focus:border-blue-500 dark:border-neutral-700"
+          className="w-full text-sm rounded-lg border border-neutral-300 bg-transparent px-3 py-1.5 outline-none focus:border-blue-500 dark:border-neutral-700"
         />
+
+        <div className="flex items-start gap-3">
+            <button
+            onClick={handleApplyFilter}
+            className="flex-1 rounded-lg text-sm bg-blue-600 px-4 py-1.5 text-white hover:bg-blue-700"
+            >
+            Apply
+            </button>
+
+            <button
+            onClick={handleReset}
+            className="rounded-lg border text-sm border-neutral-300 px-4 py-1.5 dark:border-neutral-700"
+            >
+            Reset
+            </button>
+        </div>
       </div>
 
-      <div className="flex gap-2">
-        <button
-          onClick={handleApplyFilter}
-          className="flex-1 rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-        >
-          Apply
-        </button>
-
-        <button
-          onClick={handleReset}
-          className="rounded-lg border border-neutral-300 px-4 py-2 dark:border-neutral-700"
-        >
-          Reset
-        </button>
-      </div>
     </div>
   );
 }

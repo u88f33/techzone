@@ -8,7 +8,7 @@ import {
 } from "@/lib/api";
 
 export default async function ProductsPage({ searchParams }) {
-    const { category, sort } = await searchParams;
+    const { category, sort, minPrice, maxPrice } = await searchParams;
 
     let products = [];
     let categories = [];
@@ -32,6 +32,24 @@ export default async function ProductsPage({ searchParams }) {
 
         if (sort === "price-desc") {
             products.sort((a, b) => b.price - a.price);
+        }
+
+        if ( minPrice || maxPrice ) {
+          let minPriceInt = Number(minPrice) || 0;
+          let maxPriceInt = Number(maxPrice) || Infinity;
+
+          if (sort === "price-asc") {
+            products = products.filter( 
+              product => ( product.price >= minPriceInt && product.price <= maxPriceInt ) 
+            ).sort((a, b) => a.price - b.price);
+          }
+
+          if (sort === "price-desc") {
+            products = products.filter( 
+              product => ( product.price >= minPriceInt && product.price <= maxPriceInt ) 
+            ).sort((a, b) => b.price - a.price);
+          }
+
         }
 
     } catch (error) {
