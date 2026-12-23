@@ -26,4 +26,6 @@ export function handleApplyFilter( searchParams, minPrice, maxPrice ) {
     }
 
     router.push(`/products?${params.toString()}`);
+
+    {/** GIT Test */}
 }
