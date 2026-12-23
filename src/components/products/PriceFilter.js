@@ -67,7 +67,7 @@ export default function PriceFilter() {
           min="0"
           placeholder="Min price"
           value={minPrice}
-          onChange={(e) => ( Number(e.target.value) > -1 )? setMinPrice(e.target.value) : setMinPrice(0)}
+          onChange={(e) => ( Number(e.target.value) > -1 )? setMinPrice(e.target.value) : setMinPrice("")}
           className="w-full rounded-lg border border-neutral-300 bg-transparent px-3 py-2 outline-none focus:border-blue-500 dark:border-neutral-700"
         />
 
@@ -76,7 +76,7 @@ export default function PriceFilter() {
           min="0"
           placeholder="Max price"
           value={maxPrice}
-          onChange={(e) => ( Number(e.target.value) > -1 )? setMaxPrice(e.target.value) : setMaxPrice(0)}
+          onChange={(e) => ( Number(e.target.value) > -1 )? setMaxPrice(e.target.value) : setMaxPrice("")}
           className="w-full rounded-lg border border-neutral-300 bg-transparent px-3 py-2 outline-none focus:border-blue-500 dark:border-neutral-700"
         />
       </div>
