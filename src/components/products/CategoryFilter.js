@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import PriceFilter from '@/components/products/PriceFilter';
 import {
     Filter,
     ArrowUpDown,
@@ -150,6 +151,9 @@ export default function CategoriesFilter({
                         </div>
                     
                     </div>
+
+                    <PriceFilter />
+
                 </div>
             </div>
 

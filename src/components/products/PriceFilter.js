@@ -26,7 +26,18 @@ export default function PriceFilter() {
     }
 
     if (maxPrice !== "") {
-      params.set("maxPrice", maxPrice);
+        
+        let maxPriceVal = Number( maxPrice );
+        let minPriceVal = Number( minPrice );
+
+        if ( minPriceVal > maxPriceVal ) {
+            setMaxPrice( "" );
+            alert( "Maximum price must be smaller than Minimum price" );
+            return false;
+        }
+
+        params.set("maxPrice", maxPrice);
+
     } else {
       params.delete("maxPrice");
     }
@@ -56,7 +67,7 @@ export default function PriceFilter() {
           min="0"
           placeholder="Min price"
           value={minPrice}
-          onChange={(e) => setMinPrice(e.target.value)}
+          onChange={(e) => ( Number(e.target.value) > -1 )? setMinPrice(e.target.value) : setMinPrice(0)}
           className="w-full rounded-lg border border-neutral-300 bg-transparent px-3 py-2 outline-none focus:border-blue-500 dark:border-neutral-700"
         />
 
@@ -65,7 +76,7 @@ export default function PriceFilter() {
           min="0"
           placeholder="Max price"
           value={maxPrice}
-          onChange={(e) => setMaxPrice(e.target.value)}
+          onChange={(e) => ( Number(e.target.value) > -1 )? setMaxPrice(e.target.value) : setMaxPrice(0)}
           className="w-full rounded-lg border border-neutral-300 bg-transparent px-3 py-2 outline-none focus:border-blue-500 dark:border-neutral-700"
         />
       </div>
