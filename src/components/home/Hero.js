@@ -33,7 +33,7 @@ export default function Hero() {
 
                         <Link
                             href="/products"
-                            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
+                            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700 max-sm:mb-2"
                         >
                             Shop Now
                             <ArrowRight size={18} />
