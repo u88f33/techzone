@@ -2,6 +2,7 @@
 const nextConfig = {
   /* config options here */
   experimental: {
+    turbopackPluginRuntimeStrategy: "workerThreads",
     agentFeedback: true,
   },
   cacheComponents: true,
