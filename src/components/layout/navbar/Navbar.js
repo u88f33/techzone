@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSelector, useDispatch } from "react-redux";
 import ThemeToggle from "@/components/theme/ThemeToggle";
@@ -13,12 +14,16 @@ import {
     X,
     User
 } from "lucide-react";
+import {
+    searchProducts
+} from "@/lib/api";
 
 export default function Navbar() {
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [ mobileSearchOpen, setMobileSearchOpen ] = useState( false );
     const [search, setSearch] = useState("");
+    const [searchedProducts, setSearchedProducts] = useState( [] );
 
     const router = useRouter();
 
@@ -27,7 +32,31 @@ export default function Navbar() {
     // Get cart items from Redux
     const cartItems = useSelector((state) => state.cart.items);
 
-    
+    useEffect(() => {
+
+        async function productSearching() {
+
+            try {
+
+                const fetchProduct = await searchProducts(search);
+
+                setSearchedProducts(fetchProduct.products);
+
+            } catch (error) {
+
+                console.error("Error searching products:", error);
+
+            }
+
+        }
+
+        if (search.trim()) {
+            productSearching();
+        } else {
+            setSearchedProducts([]);
+        }
+
+    }, [search]);
 
     // Calculate total cart quantity
     const cartCount = cartItems.reduce(
@@ -82,21 +111,57 @@ export default function Navbar() {
                         ))}
                     </nav>
 
-                    {/* Desktop Search */}
-                    <form
-                        onSubmit={handleSearch}
-                        className="hidden max-w-md flex-1 items-center rounded-full border border-neutral-200 bg-neutral-50 px-4 focus-within:border-blue-500 sm:flex"
-                    >
-                        <Search size={18} className="text-neutral-400" />
 
-                        <input
-                            type="search"
-                            placeholder="Search electronics..."
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
-                            className="w-full px-3 py-2.5 text-black text-sm outline-none"
-                        />
-                    </form>
+                    <div className="flex flex-col relative">
+                        <div>
+                            {/* Desktop Search */}
+                            <form
+                                onSubmit={handleSearch}
+                                className="hidden relative max-w-md flex-1 items-center rounded-full border border-neutral-200 bg-neutral-50 px-4 focus-within:border-blue-500 sm:flex"
+                            >
+                                <Search size={18} className="text-neutral-400" />
+
+                                <input
+                                    type="search"
+                                    placeholder="Search electronics..."
+                                    value={search}
+                                    onChange={(e) => setSearch(e.target.value)}
+                                    className="w-full px-3 py-2.5 text-black text-sm outline-none"
+                                />
+
+                            </form>
+                        </div>
+                        {
+                            searchedProducts && 
+                            <div className="w-80 overflow-y-auto bg-neutral-50 max-h-120 absolute top-full left-0 mt-1">
+                                {
+                                    searchedProducts.map( product => {
+                                        return (
+                                            <Link href={`/products/${product.id}`} key={product.id} onClick={ () => {
+                                                setSearch("");
+                                                setSearchedProducts([]);
+                                            } }>
+                                                <div className="flex gap-2 items-center p-2">
+                                                    <div className="border border-neutral-300 size-10 rounded-md">
+                                                        <Image 
+                                                            src={product.thumbnail}
+                                                            alt={product.title}
+                                                            width={50}
+                                                            height={50}
+                                                        />
+                                                    </div>
+                                                    <div>
+                                                        <h1 className="text-sm text-neutral-800 font-medium">{product.title}</h1>
+                                                        <h2 className="text-xs text-blue-600 font-medium">{product.price}</h2>
+                                                    </div>
+                                                </div>
+                                            </Link>
+                                        )
+                                    } )
+                                }
+                            </div>
+                        }
+                    </div>
 
                     {/* Action Icons */}
                     <div className="flex shrink-0 items-center gap-4">
@@ -125,7 +190,7 @@ export default function Navbar() {
 
                         <button
                             aria-label="search"
-                            className="text-neutral-700 transition-colors hover:text-blue-600 dark:text-neutral-200  sm:hidden"
+                            className="text-neutral-700 transition-colors hover:text-blue-600 dark:text-neutral-200 sm:hidden"
                             onClick={() => setMobileSearchOpen( prev => !prev )}
                         >
                             <Search size={21} />

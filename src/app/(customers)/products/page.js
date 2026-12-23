@@ -44,7 +44,7 @@ export default async function ProductsPage({ searchParams }) {
         <div className="mb-8">
           <h1 className="text-3xl font-bold">
             {category
-              ? category.replaceAll("-", " ")
+              ? category.replaceAll("-", " ").replace(/\b\w/g, char => char.toUpperCase())
               : "All Products"}
           </h1>
 

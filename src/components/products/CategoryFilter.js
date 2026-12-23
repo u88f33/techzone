@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
     Filter,
@@ -26,6 +26,7 @@ export default function CategoriesFilter({
     // Update URL query parameters
     function updateURL(newCategory, newSort) {
         const params = new URLSearchParams();
+
 
         if (newCategory) {
             params.set("category", newCategory);
@@ -72,10 +73,6 @@ export default function CategoriesFilter({
         <>
             {/* Desktop Filter */}
             <div className="mb-8 hidden rounded-xl dark:border-neutral-700 dark:bg-neutral-800 sm:block">
-
-                <h2 className="mb-4 text-lg font-semibold text-neutral-900 dark:text-white">
-                    Filter Products
-                </h2>
 
                 <div className="flex gap-3">
                     <div className="bg-neutral-100 border border-neutral-300 p-4 rounded-xl">
@@ -132,7 +129,7 @@ export default function CategoriesFilter({
                             {/** Desktop Sory by Price Option */}
                             {
                                 showSortMenu && 
-                                <div className="absolute w-60 top-full left-0 z-300 bg-white p-1 border border-neutral-400 rounded-md">
+                                <div className="absolute w-70 top-full left-0 z-10 bg-white p-1 border border-neutral-400 rounded-md">
                                 {
                                     sortOptions.map((option) => (
                                         <button
@@ -171,7 +168,7 @@ export default function CategoriesFilter({
                     Filter
                 </button>
 
-                <div className="relative flex-1 z-3000">
+                <div className="relative flex-1 z-30">
 
                     <button
                         onClick={() => setShowSortMenu(prev => !prev)}
@@ -184,7 +181,7 @@ export default function CategoriesFilter({
 
                     {/** Mobile Sort by Price Option */}
                     {showSortMenu && (
-                        <div className="absolute z-1000 right-0 top-full mt-2 w-52 overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-lg dark:border-neutral-700 dark:bg-neutral-800">
+                        <div className="absolute z-2 right-0 top-full mt-2 w-52 overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-lg dark:border-neutral-700 dark:bg-neutral-800">
 
                             {sortOptions.map((option) => (
                                 <button
@@ -259,7 +256,7 @@ export default function CategoriesFilter({
                                     onChange={(event) => setCategory(event.target.value)}
                                     className="w-full cursor-pointer appearance-none rounded-lg border border-neutral-300 bg-white px-4 py-3 pr-10 text-sm text-neutral-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
                                 >
-                                    <option value="">All Products</option>
+                                    <option value={''}>All Products</option>
 
                                     {categories.map((item) => (
                                         <option key={item} value={item}>
