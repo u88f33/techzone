@@ -6,6 +6,7 @@ import {
   getAllCategories,
   getProductsByCategory,
 } from "@/lib/api";
+import PriceFilter from "@/components/products/PriceFilter";
 
 export default async function ProductsPage({ searchParams }) {
     const { category, sort } = await searchParams;
@@ -52,6 +53,8 @@ export default async function ProductsPage({ searchParams }) {
             {products.length} products found
           </p>
         </div>
+
+        <PriceFilter />
 
         <CategoriesFilter
             categories={categories}

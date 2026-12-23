@@ -34,6 +34,10 @@ export default function Navbar() {
 
     useEffect(() => {
 
+        if ( search === "" ) {
+            setSearchedProducts([]);
+        }
+
         async function productSearching() {
 
             try {
@@ -56,7 +60,7 @@ export default function Navbar() {
             setSearchedProducts([]);
         }
 
-    }, [search]);
+    }, [search, setSearchedProducts]);
 
     // Calculate total cart quantity
     const cartCount = cartItems.reduce(
@@ -112,9 +116,9 @@ export default function Navbar() {
                     </nav>
 
 
+                    {/* Desktop Search */}
                     <div className="flex flex-col relative">
                         <div>
-                            {/* Desktop Search */}
                             <form
                                 onSubmit={handleSearch}
                                 className="hidden relative max-w-md flex-1 items-center rounded-full border border-neutral-200 bg-neutral-50 px-4 focus-within:border-blue-500 sm:flex"
@@ -132,8 +136,8 @@ export default function Navbar() {
                             </form>
                         </div>
                         {
-                            searchedProducts && 
-                            <div className="w-80 overflow-y-auto bg-neutral-50 max-h-120 absolute top-full left-0 mt-1">
+                            searchedProducts ?
+                            (<div className="w-80 overflow-y-auto bg-neutral-50 max-h-120 rounded-lg absolute top-full left-0 mt-1 max-sm:hidden">
                                 {
                                     searchedProducts.map( product => {
                                         return (
@@ -159,7 +163,9 @@ export default function Navbar() {
                                         )
                                     } )
                                 }
-                            </div>
+                            </div>) : (<div className="w-80 p-2 flex justify-center border border-neutral-300 rounded-lg items-center gap-4 overflow-y-auto bg-neutral-50 max-h-120 absolute top-full left-0 mt-1 max-sm:hidden">
+                            <X className="bg-red-600 p-1 rounded-full text-white" /><span className="inline-block text-red-600">Unable to Fetch Data</span>
+                            </div>)
                         }
                     </div>
 
@@ -240,6 +246,38 @@ export default function Navbar() {
                         className="w-full bg-transparent px-3 py-2.5 text-sm outline-none text-black"
                     />
                 </form>
+                {
+                    searchedProducts ? 
+                    (<div className="w-full overflow-y-auto border border-neutral-300 bg-white max-h-120 absolute top-full left-0 sm:hidden">
+                        {
+                            searchedProducts.map( product => {
+                                return (
+                                    <Link href={`/products/${product.id}`} key={product.id} onClick={ () => {
+                                        setSearch("");
+                                        setSearchedProducts([]);
+                                    } }>
+                                        <div className="flex gap-2 items-center p-2">
+                                            <div className="border border-neutral-300 size-10 rounded-md">
+                                                <Image 
+                                                    src={product.thumbnail}
+                                                    alt={product.title}
+                                                    width={50}
+                                                    height={50}
+                                                />
+                                            </div>
+                                            <div>
+                                                <h1 className="text-sm text-neutral-800 font-medium">{product.title}</h1>
+                                                <h2 className="text-xs text-blue-600 font-medium">{product.price}</h2>
+                                            </div>
+                                        </div>
+                                    </Link>
+                                )
+                            } )
+                        }
+                    </div>) : (<div className="w-full flex items-center justify-center gap-2 py-3 px-1 text-red-600 overflow-y-auto border border-neutral-300 bg-white max-h-120 absolute top-full left-0 sm:hidden">
+                            <X className="bg-red-600 p-1 rounded-full text-white" /><span className="inline-block">Unable to Fetch Data</span>
+                        </div>)
+                }
 
                 {/* Mobile Navigation */}
                 {isMenuOpen && (
