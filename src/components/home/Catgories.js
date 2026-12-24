@@ -164,7 +164,7 @@ export default function Categories() {
                                 aria-label="Scroll categories left"
                                 className="flex h-10 w-10 items-center justify-center 
                                 rounded-full border border-neutral-800 text-neutral-800 
-                                transition cursor-pointer hover:border-blue-600 hover:bg-blue-600 hover:text-white
+                                transition cursor-pointer hover:border-primary hover:bg-primary hover:text-white
                                 dark:border-neutral-50 dark:text-neutral-50 
                                 disabled:cursor-not-allowed disabled:opacity-30"
                             >
@@ -178,7 +178,7 @@ export default function Categories() {
                                 aria-label="Scroll categories right"
                                 className="flex h-10 w-10 items-center justify-center 
                                 rounded-full border border-neutral-800 text-neutral-800 
-                                cursor-pointer transition hover:border-blue-600 hover:bg-blue-600 
+                                cursor-pointer transition hover:border-primary hover:bg-primary
                                 dark:border-neutral-50 dark:text-neutral-50 
                                 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
                             >
@@ -240,7 +240,7 @@ export default function Categories() {
                                     <div className="flex size-9 shrink-0 items-center justify-center 
                                         rounded-full bg-white/20 text-white backdrop-blur-sm 
                                         transition-all duration-300 group-hover:translate-x-1 
-                                        group-hover:bg-blue-600 max-sm:size-6"
+                                        group-hover:bg-primary max-sm:size-6"
                                     >
                                         <ArrowRight size={18} />
                                     </div>

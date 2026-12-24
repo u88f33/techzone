@@ -29,7 +29,7 @@ export default async function FeaturedProducts() {
 
           <Link
             href="/products"
-            className="shrink-0 text-sm font-semibold text-blue-600 transition hover:text-blue-700"
+            className="shrink-0 text-sm font-semibold text-primary transition hover:text-orange-700"
           >
             View All →
           </Link>

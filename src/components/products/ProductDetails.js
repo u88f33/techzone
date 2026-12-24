@@ -100,7 +100,7 @@ export default function ProductDetails({ product }) {
                     rounded-lg border-2 bg-neutral-50 p-2 cursor-pointer
                     dark:bg-neutral-900 ${
                       selectedImage === image
-                        ? "border-blue-600"
+                        ? "border-primary"
                         : "border-neutral-200 dark:border-neutral-700"
                     }`}
                 >
@@ -122,7 +122,7 @@ export default function ProductDetails({ product }) {
 
             {/* Category */}
             <p className="text-sm font-semibold uppercase
-              tracking-wider text-blue-600">
+              tracking-wider text-primary">
               {product.category}
             </p>
 
@@ -149,7 +149,7 @@ export default function ProductDetails({ product }) {
               <span className="text-neutral-300">|</span>
 
               <span className="text-sm text-neutral-500 dark:text-neutral-400">
-                {product.stock > 0 ? <span className="text-blue-600">In Stock</span> : <span className="text-red-600">Out of Stock</span>}
+                {product.stock > 0 ? <span className="text-primary">In Stock</span> : <span className="text-red-600">Out of Stock</span>}
               </span>
 
             </div>
@@ -157,7 +157,7 @@ export default function ProductDetails({ product }) {
             {/* Price */}
             <div className="mt-6 flex items-center gap-3">
 
-              <span className="text-3xl font-bold text-blue-600">
+              <span className="text-3xl font-bold text-primary">
                 ${product.price}
               </span>
 
@@ -270,9 +270,9 @@ export default function ProductDetails({ product }) {
                 type="button"
                 disabled={product.stock <= 0}
                 className="flex flex-1 items-center justify-center
-                  gap-2 rounded-lg bg-blue-600 px-6 py-3.5
+                  gap-2 rounded-lg bg-primary px-6 py-3.5
                   text-sm font-semibold text-white transition
-                  hover:bg-blue-700 disabled:cursor-not-allowed
+                  hover:bg-orange-700 disabled:cursor-not-allowed
                   disabled:opacity-50"
               >
                 <ShoppingCart size={19} />

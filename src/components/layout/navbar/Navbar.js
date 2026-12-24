@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 import {
@@ -39,7 +38,7 @@ export default function Navbar() {
     return (
         <header className="min-w-full sticky top-0 z-50 bg-white text-neutral-200 md:px-6 border-b border-neutral-400 dark:bg-neutral-800">
 
-            <div className="container mx-auto">
+            <div className="container mx-auto overflow-hidden">
 
                 {/* Main Navbar */}
                 <div className="w-full flex h-20 items-center justify-between gap-2 max-sm:pr-3">
@@ -47,9 +46,16 @@ export default function Navbar() {
                     {/* Logo */}
                     <Link
                         href="/"
-                        className="shrink-0 text-2xl font-bold tracking-tight text-blue-600 pl-4"
+                        className="w-40 aspect-auto tracking-tight pl-4 overflow-hidden"
                     >
-                        Tech<span className="text-neutral-900 dark:text-neutral-200">Zone.</span>
+                        <Image 
+                            src={`/media/images/logo/logo.png`}
+                            alt="Pazarghar Logo"
+                            width={200}
+                            height={50}
+                            className="object-contain"
+                            quality={95}
+                        />
                     </Link>
 
                     {/* Desktop Navigation */}
@@ -58,7 +64,7 @@ export default function Navbar() {
                             <Link
                                 key={link.name}
                                 href={link.href}
-                                className="text-sm font-medium text-neutral-800 transition-colors dark:text-neutral-200 hover:text-blue-600"
+                                className="text-sm font-medium text-neutral-800 transition-colors dark:text-neutral-200 hover:text-primary"
                             >
                                 {link.name}
                             </Link>

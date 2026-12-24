@@ -10,6 +10,7 @@ import { BsTwitterX } from "react-icons/bs";
 import { IoMailSharp } from "react-icons/io5";
 import { FiMapPin } from "react-icons/fi";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 
 const quickLinks = [
@@ -44,7 +45,14 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <Link href="/" className="text-2xl font-bold text-neutral-900 dark:text-white">
-              Tech<span className="text-blue-600">Zone.</span>
+              <Image 
+                  src={`/media/images/logo/logo.png`}
+                  alt="Pazarghar Logo"
+                  width={200}
+                  height={50}
+                  className="object-contain"
+                  quality={95}
+              />
             </Link>
 
             <p className="mt-4 max-w-xs text-sm leading-6 text-neutral-600 dark:text-neutral-400">
@@ -116,21 +124,21 @@ export default function Footer() {
             <ul className="mt-4 space-y-4">
 
               <li className="flex items-start gap-3">
-                <IoMailSharp className="mt-0.5 shrink-0 text-blue-600" />
+                <IoMailSharp className="mt-0.5 shrink-0 text-primary" />
                 <span className="text-sm text-neutral-600 dark:text-neutral-400">
                   support@techzone.com
                 </span>
               </li>
 
               <li className="flex items-start gap-3">
-                <FaPhoneAlt className="mt-0.5 shrink-0 text-blue-600" />
+                <FaPhoneAlt className="mt-0.5 shrink-0 text-primary" />
                 <span className="text-sm text-neutral-600 dark:text-neutral-400">
                   +92 300 1234567
                 </span>
               </li>
 
               <li className="flex items-start gap-3">
-                <FiMapPin size={18} className="mt-0.5 shrink-0 text-blue-600" />
+                <FiMapPin size={18} className="mt-0.5 shrink-0 text-primary" />
                 <span className="text-sm text-neutral-600 dark:text-neutral-400">
                   Pakistan
                 </span>
@@ -145,7 +153,7 @@ export default function Footer() {
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-neutral-200 pt-6 text-center dark:border-neutral-800 sm:flex-row">
 
           <p className="text-xs text-neutral-500 dark:text-neutral-400">
-            © {year} TechZone. All rights reserved.
+            © {year} PazarGhar. All rights reserved.
           </p>
 
           <p className="text-xs text-neutral-500 dark:text-neutral-400">

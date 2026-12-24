@@ -65,7 +65,7 @@ function ProductCard({ product }) {
                 {/* View Details */}
                 <Link
                     href={`/products/${ product.id }`}
-                    className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-orange-600 px-3 py-2.5 text-xs font-semibold cursor-pointer text-white transition hover:bg-blue-700 lg:hidden"
+                    className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-secondary px-3 py-2.5 text-xs font-semibold cursor-pointer text-white transition hover:bg-primary lg:hidden"
                 >
                   <View size={16} />
                   View Details
@@ -73,7 +73,7 @@ function ProductCard({ product }) {
 
                 {/* Add to Cart Button */}
                 <button
-                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-3 py-2.5 text-xs font-semibold cursor-pointer text-white transition hover:bg-blue-700 sm:text-sm lg:mt-4"
+                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2.5 text-xs font-semibold cursor-pointer text-white transition hover:bg-blue-700 sm:text-sm lg:mt-4"
                 >
                   <ShoppingCart size={16} />
                   Add to Cart
