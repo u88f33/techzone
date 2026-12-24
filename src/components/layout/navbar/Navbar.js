@@ -46,14 +46,14 @@ export default function Navbar() {
                     {/* Logo */}
                     <Link
                         href="/"
-                        className="w-40 aspect-auto tracking-tight pl-4 overflow-hidden"
+                        className="w-40 aspect-auto tracking-tight pl-4 overflow-hidden dark:bg-white dark:rounded-xl"
                     >
                         <Image 
-                            src={`/media/images/logo/logo.png`}
+                            src={`/media/images/logo/logo-bg-null.png`}
                             alt="Pazarghar Logo"
-                            width={200}
+                            width={250}
                             height={50}
-                            className="object-contain"
+                            className="object-contain dark:h-12 dark:object-cover dark:rounded-xl"
                             quality={95}
                         />
                     </Link>

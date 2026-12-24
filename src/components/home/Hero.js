@@ -1,100 +1,124 @@
-import Link from "next/link";
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Truck, ShieldCheck, Headphones } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-export default function Hero() {
-    return (
-        <section className="bg-neutral-50 dark:bg-neutral-800 dark:text-white">
+// Replace these with your own images (put them in /public/slides).
+const SLIDES = [
+  { src: "/media/images/hero_banners/banner-1.webp", alt: "Slide 1" },
+  { src: "/media/images/hero_banners/banner-2.webp", alt: "Slide 2" },
+  { src: "/media/images/hero_banners/banner-3.webp", alt: "Slide 3" },
+];
 
-            <div className="container mx-auto grid items-center gap-10 px-4 sm:px-10 py-14 md:grid-cols-2 md:py-16">
+const AUTOPLAY_MS = 4000; // time each image stays on screen
+const SLIDE_MS = 700; // keep in sync with "700ms" in ANIMATIONS
 
-                {/* Hero Content */}
-                <div className="space-y-6">
+// "left" / "right" is the direction the images travel.
+const ANIMATIONS = {
+  left: {
+    enter: "animate-[enter-from-right_700ms_ease-in-out_both]",
+    exit: "animate-[exit-to-left_700ms_ease-in-out_both]",
+  },
+  right: {
+    enter: "animate-[enter-from-left_700ms_ease-in-out_both]",
+    exit: "animate-[exit-to-right_700ms_ease-in-out_both]",
+  },
+};
 
-                    <span className="inline-block rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-700">
-                        Discover the Latest Technology
-                    </span>
+const KEYFRAMES = `
+  @keyframes enter-from-right { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  @keyframes enter-from-left  { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+  @keyframes exit-to-left     { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+  @keyframes exit-to-right    { from { transform: translateX(0); } to { transform: translateX(100%); } }
+`;
 
-                    <h1 className="text-4xl font-bold leading-tight tracking-tight text-neutral-900 sm:text-5xl lg:text-6xl dark:text-white">
-                        Upgrade Your
-                        <span className="block text-blue-600">
-                            Digital Lifestyle
-                        </span>
-                    </h1>
+const BUTTON_CLASSES =
+  "pointer-events-auto cursor-pointer rounded-full bg-[#df5414] p-2 text-white transition duration-300 " +
+  "hover:-translate-y-1 hover:bg-orange-700 hover:shadow-lg hover:shadow-black/40 " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:p-3";
 
-                    <p className="max-w-lg text-base leading-7 text-neutral-600 sm:text-lg dark:text-white max-sm:hidden">
-                        Explore the latest smartphones, laptops,
-                        headphones and accessories. Find the right
-                        technology for your everyday needs.
-                    </p>
+export default function HeroSlider() {
+  const [{ current, previous, direction }, setSlide] = useState({
+    current: 0,
+    previous: null,
+    direction: "left",
+  });
+  const isSliding = useRef(false);
+  const unlockTimer = useRef(null);
 
-                    {/* Buttons */}
-                    <div className="flex flex-wrap space-x-2 sm:gap-4 ">
+  // Always goes 1 -> 2 -> 3 -> 1. Only the travel direction changes.
+  const goNext = useCallback((travel) => {
+    if (isSliding.current) return; // ignore clicks during a transition
+    isSliding.current = true;
 
-                        <Link
-                            href="/products"
-                            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700 max-sm:mb-2"
-                        >
-                            Shop Now
-                            <ArrowRight size={18} />
-                        </Link>
+    setSlide(({ current }) => ({
+      current: (current + 1) % SLIDES.length,
+      previous: current,
+      direction: travel,
+    }));
 
-                        <Link
-                            href="/#categories"
-                            className="rounded-lg border border-neutral-300 px-6 py-3 font-semibold text-neutral-800 transition hover:bg-neutral-100 dark:text-white"
-                        >
-                            Explore Categories
-                        </Link>
+    unlockTimer.current = setTimeout(() => {
+      isSliding.current = false;
+    }, SLIDE_MS);
+  }, []);
 
-                    </div>
+  // Autoplay. The timer restarts after every change, including clicks.
+  useEffect(() => {
+    const timer = setTimeout(() => goNext("left"), AUTOPLAY_MS);
+    return () => clearTimeout(timer);
+  }, [current, goNext]);
 
-                    {/* Benefits */}
-                    <div className="grid grid-cols-3 w-full gap-4 border-t border-neutral-200 pt-6 max-sm:hidden">
+  useEffect(() => () => clearTimeout(unlockTimer.current), []);
 
-                        <div className="space-y-2">
-                            <Truck className="text-blue-600" size={23} />
-                            <p className="text-xs font-medium text-neutral-600 sm:text-sm dark:text-white">
-                                Fast Delivery
-                            </p>
-                        </div>
+  return (
+    <section
+      aria-roledescription="carousel"
+      aria-label="Hero slider"
+      className="relative h-[30svh] w-full overflow-hidden bg-neutral-900 md:h-[50svh] lg:h-[60svh]"
+    >
+      <style>{KEYFRAMES}</style>
 
-                        <div className="space-y-2">
-                            <ShieldCheck className="text-blue-600" size={23} />
-                            <p className="text-xs font-medium text-neutral-600 sm:text-sm dark:text-white">
-                                Secure Shopping
-                            </p>
-                        </div>
+      {SLIDES.map((slide, index) => {
+        let state = "invisible";
+        if (index === current) {
+          state = previous === null ? "" : ANIMATIONS[direction].enter;
+        } else if (index === previous) {
+          state = ANIMATIONS[direction].exit;
+        }
 
-                        <div className="space-y-2">
-                            <Headphones className="text-blue-600" size={23} />
-                            <p className="text-xs font-medium text-neutral-600 sm:text-sm dark:text-white">
-                                Customer Support
-                            </p>
-                        </div>
+        return (
+          <div
+            key={slide.src}
+            aria-hidden={index !== current}
+            className={`absolute inset-0 motion-reduce:animate-none ${state} ${
+              index !== current ? "motion-reduce:invisible" : ""
+            }`}
+          >
+            <Image
+              src={slide.src}
+              alt={slide.alt}
+              fill
+              sizes="100vw"
+              loading="eager"
+              fetchPriority={index === 0 ? "high" : "auto"}
+              className="object-cover"
+            />
+          </div>
+        );
+      })}
 
-                    </div>
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-between px-3 md:px-6">
+        {/* Left arrow: images travel to the right */}
+        <button type="button" onClick={() => goNext("right")} aria-label="Slide right" className={BUTTON_CLASSES}>
+          <ChevronLeft className="h-5 w-5 md:h-7 md:w-7" />
+        </button>
 
-                </div>
-
-                {/* Hero Image */}
-                <div className="relative flex items-center justify-center max-md:hidden">
-
-                    <div className="absolute h-72 w-72 rounded-full bg-blue-100 blur-3xl sm:h-96 sm:w-96" />
-
-                    <div className="relative w-full">
-                        <Image
-                            src="/media/images/techzone_headphone.png"
-                            alt="Modern electronics including laptop and gadgets"
-                            width={1000}
-                            height={800}
-                            className="h-auto w-full rounded-2xl object-cover"
-                        />
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-    );
+        {/* Right arrow: images travel to the left */}
+        <button type="button" onClick={() => goNext("left")} aria-label="Slide left" className={BUTTON_CLASSES}>
+          <ChevronRight className="h-5 w-5 md:h-7 md:w-7" />
+        </button>
+      </div>
+    </section>
+  );
 }
