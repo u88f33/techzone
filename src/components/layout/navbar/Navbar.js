@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSelector, useDispatch } from "react-redux";
 import ThemeToggle from "@/components/theme/ThemeToggle";
@@ -14,71 +14,21 @@ import {
     X,
     User
 } from "lucide-react";
-import {
-    searchProducts
-} from "@/lib/api";
+import InputSearchProducts from "./SearchProducts";
 
 export default function Navbar() {
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [ mobileSearchOpen, setMobileSearchOpen ] = useState( false );
-    const [search, setSearch] = useState("");
-    const [searchedProducts, setSearchedProducts] = useState( [] );
-
-    const router = useRouter();
-
-    const dispatch = useDispatch();
 
     // Get cart items from Redux
     const cartItems = useSelector((state) => state.cart.items);
-
-    useEffect(() => {
-
-        if ( search === "" ) {
-            setSearchedProducts([]);
-        }
-
-        async function productSearching() {
-
-            try {
-
-                const fetchProduct = await searchProducts(search);
-
-                setSearchedProducts(fetchProduct.products);
-
-            } catch (error) {
-
-                console.error("Error searching products:", error);
-
-            }
-
-        }
-
-        if (search.trim()) {
-            productSearching();
-        } else {
-            setSearchedProducts([]);
-        }
-
-    }, [search, setSearchedProducts]);
 
     // Calculate total cart quantity
     const cartCount = cartItems.reduce(
         (total, item) => total + (item.quantity || 1),
         0
     );
-
-
-    // Handle search submission
-    const handleSearch = (e) => {
-        e.preventDefault();
-
-        if (!search.trim()) return;
-
-        router.push(`/products?q=${encodeURIComponent(search.trim())}`);
-
-        setSearch("");
-    };
 
     const navLinks = [
         { name: "Home", href: "/" },
@@ -117,57 +67,11 @@ export default function Navbar() {
 
 
                     {/* Desktop Search */}
-                    <div className="flex flex-col relative">
-                        <div>
-                            <form
-                                onSubmit={handleSearch}
-                                className="hidden relative max-w-md flex-1 items-center rounded-full border border-neutral-200 bg-neutral-50 px-4 focus-within:border-blue-500 sm:flex"
-                            >
-                                <Search size={18} className="text-neutral-400" />
-
-                                <input
-                                    type="search"
-                                    placeholder="Search electronics..."
-                                    value={search}
-                                    onChange={(e) => setSearch(e.target.value)}
-                                    className="w-full px-3 py-2.5 text-black text-sm outline-none"
-                                />
-
-                            </form>
-                        </div>
-                        {
-                            searchedProducts ?
-                            (<div className="w-80 overflow-y-auto bg-neutral-50 max-h-120 rounded-lg absolute top-full left-0 mt-1 max-sm:hidden">
-                                {
-                                    searchedProducts.map( product => {
-                                        return (
-                                            <Link href={`/products/${product.id}`} key={product.id} onClick={ () => {
-                                                setSearch("");
-                                                setSearchedProducts([]);
-                                            } }>
-                                                <div className="flex gap-2 items-center p-2">
-                                                    <div className="border border-neutral-300 size-10 rounded-md">
-                                                        <Image 
-                                                            src={product.thumbnail}
-                                                            alt={product.title}
-                                                            width={50}
-                                                            height={50}
-                                                        />
-                                                    </div>
-                                                    <div>
-                                                        <h1 className="text-sm text-neutral-800 font-medium">{product.title}</h1>
-                                                        <h2 className="text-xs text-blue-600 font-medium">{product.price}</h2>
-                                                    </div>
-                                                </div>
-                                            </Link>
-                                        )
-                                    } )
-                                }
-                            </div>) : (<div className="w-80 p-2 flex justify-center border border-neutral-300 rounded-lg items-center gap-4 overflow-y-auto bg-neutral-50 max-h-120 absolute top-full left-0 mt-1 max-sm:hidden">
-                            <X className="bg-red-600 p-1 rounded-full text-white" /><span className="inline-block text-red-600">Unable to Fetch Data</span>
-                            </div>)
-                        }
-                    </div>
+                    <InputSearchProducts
+                        formContainerClasses={`hidden relative max-w-md flex-1 items-center rounded-full border border-neutral-200 bg-neutral-50 px-4 focus-within:border-blue-500 sm:flex`}
+                        inputClasses={`w-full px-3 py-2.5 text-black text-sm outline-none`}
+                        searchListClasses={`w-100 overflow-y-auto bg-neutral-50 max-h-120 rounded-lg absolute top-full left-0 mt-1 max-sm:hidden`}
+                    />
 
                     {/* Action Icons */}
                     <div className="flex shrink-0 items-center gap-4">
@@ -232,52 +136,12 @@ export default function Navbar() {
                 </div>
 
                 {/* Mobile Search */}
-                <form
-                    onSubmit={handleSearch}
-                    className={`top-0 mb-3 flex items-center rounded-full border border-neutral-200 bg-neutral-50 px-4 mx-2 ${ mobileSearchOpen ? "flex":"hidden" }`}
-                >
-                    <Search size={18} className="text-neutral-400" />
+                <InputSearchProducts
+                    formContainerClasses={`top-0 mb-3 flex items-center rounded-full border border-neutral-200 bg-neutral-50 px-4 mx-2 ${ mobileSearchOpen ? "flex":"hidden" }`}
+                    inputClasses={`w-full bg-transparent px-3 py-2.5 text-sm outline-none text-black`}
+                    searchListClasses={`w-full overflow-y-auto border border-neutral-300 bg-white max-h-120 absolute top-full left-0 sm:hidden`}
+                />
 
-                    <input
-                        type="search"
-                        placeholder="Search electronics..."
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                        className="w-full bg-transparent px-3 py-2.5 text-sm outline-none text-black"
-                    />
-                </form>
-                {
-                    searchedProducts ? 
-                    (<div className="w-full overflow-y-auto border border-neutral-300 bg-white max-h-120 absolute top-full left-0 sm:hidden">
-                        {
-                            searchedProducts.map( product => {
-                                return (
-                                    <Link href={`/products/${product.id}`} key={product.id} onClick={ () => {
-                                        setSearch("");
-                                        setSearchedProducts([]);
-                                    } }>
-                                        <div className="flex gap-2 items-center p-2">
-                                            <div className="border border-neutral-300 size-10 rounded-md">
-                                                <Image 
-                                                    src={product.thumbnail}
-                                                    alt={product.title}
-                                                    width={50}
-                                                    height={50}
-                                                />
-                                            </div>
-                                            <div>
-                                                <h1 className="text-sm text-neutral-800 font-medium">{product.title}</h1>
-                                                <h2 className="text-xs text-blue-600 font-medium">{product.price}</h2>
-                                            </div>
-                                        </div>
-                                    </Link>
-                                )
-                            } )
-                        }
-                    </div>) : (<div className="w-full flex items-center justify-center gap-2 py-3 px-1 text-red-600 overflow-y-auto border border-neutral-300 bg-white max-h-120 absolute top-full left-0 sm:hidden">
-                            <X className="bg-red-600 p-1 rounded-full text-white" /><span className="inline-block">Unable to Fetch Data</span>
-                        </div>)
-                }
 
                 {/* Mobile Navigation */}
                 {isMenuOpen && (
