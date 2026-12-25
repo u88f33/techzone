@@ -1,3 +1,5 @@
+"use client";
+
 import {
     Heart,
     ShoppingCart,
@@ -5,9 +7,14 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useDispatch } from "react-redux";
+import { addToCart } from "@/redux/features/cart/cartSlice";
 
 
 function ProductCard({ product }) {
+
+  const dispatch = useDispatch();
+
   return (
             <div
               key={product.id}
@@ -73,7 +80,8 @@ function ProductCard({ product }) {
 
                 {/* Add to Cart Button */}
                 <button
-                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2.5 text-xs font-semibold cursor-pointer text-white transition hover:bg-blue-700 sm:text-sm lg:mt-4"
+                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2.5 text-xs font-semibold cursor-pointer text-white transition hover:bg-blue-700 sm:text-sm lg:mt-4"
+                  onClick={ () => dispatch( addToCart( product ) ) }
                 >
                   <ShoppingCart size={16} />
                   Add to Cart
