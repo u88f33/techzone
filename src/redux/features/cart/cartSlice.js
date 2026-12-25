@@ -12,6 +12,7 @@ const cartSlice = createSlice({
     // Add product to cart
     addToCart: (state, action) => {
       const product = action.payload;
+      console.log( "Add to Cart", product );
 
       const existingProduct = state.items.find(
         (item) => item.id === product.id
