@@ -39,7 +39,7 @@ export default function CartItem({ item }) {
     <div className="flex gap-4 border-b border-neutral-200 py-5 dark:border-neutral-800 sm:flex-row sm:items-center">
 
       {/* Product Image */}
-      <div className="relative size-16 self-center shrink-0 rounded-lg bg-neutral-100 p-2 dark:bg-neutral-800">
+      <div className="relative size-16 self-center shrink-0 rounded-lg bg-neutral-100 p-2 dark:bg-neutral-800 md:size-29">
         <Image
           src={item.thumbnail}
           alt={item.title}
@@ -57,7 +57,7 @@ export default function CartItem({ item }) {
 
         <div className="flex justify-between">
             {/* Item Subtotal */}
-            <div className="flex flex-col font-semibold sm:w-28">
+            <div className="flex flex-col font-semibold sm:w-70">
                 <span><i className="text-primary">Subtotal:</i> Rs. {(item.price * item.quantity).toFixed(2)}</span>
                 <span><i className="text-primary">Qty: </i>{ item.quantity }</span>
             </div>
@@ -93,9 +93,9 @@ export default function CartItem({ item }) {
             <div className="">
                 <button
                     onClick={handleRemove}
-                    className="inline-flex items-center gap-2 text-sm p-2 bg-red-600 text-white rounded-lg"
+                    className="inline-flex items-center gap-2 cursor-pointer text-sm p-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
                 >
-                    <Trash2 size={16} />
+                    <Trash2 size={18} />
                     Remove
                 </button>
             </div>

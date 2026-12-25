@@ -46,8 +46,8 @@ export default function Footer() {
           <div>
             <Link href="/" className="text-2xl font-bold text-neutral-900 dark:text-white">
               <Image 
-                  src={`/media/images/logo/logo.png`}
-                  alt="Pazarghar Logo"
+                  src={`/media/images/logo/logo-bg-null.png`}
+                  alt="Pazarmart Logo"
                   width={200}
                   height={50}
                   className="object-contain"

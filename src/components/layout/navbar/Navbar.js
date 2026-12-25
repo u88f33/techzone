@@ -85,7 +85,7 @@ export default function Navbar() {
                         <Link
                             href="/wishlist"
                             aria-label="Wishlist"
-                            className="text-neutral-800 transition-colors dark:text-neutral-200 hover:text-blue-600"
+                            className="text-neutral-800 transition-colors dark:text-neutral-200 hover:text-red-700"
                         >
                             <Heart size={21} />
                         </Link>
@@ -93,12 +93,12 @@ export default function Navbar() {
                         <Link
                             href="/cart"
                             aria-label="Shopping cart"
-                            className="relative text-neutral-800 transition-colors hover:text-blue-600 dark:text-neutral-200"
+                            className="relative text-neutral-800 transition-colors hover:text-primary dark:text-neutral-200"
                         >
                             <ShoppingCart size={22} />
 
                             {cartCount > 0 && (
-                                <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1 text-xs font-semibold text-white">
+                                <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-semibold text-white">
                                     {cartCount}
                                 </span>
                             )}
@@ -106,7 +106,7 @@ export default function Navbar() {
 
                         <button
                             aria-label="search"
-                            className="text-neutral-700 transition-colors hover:text-blue-600 dark:text-neutral-200 sm:hidden"
+                            className="text-neutral-700 transition-colors hover:text-primary dark:text-neutral-200 sm:hidden"
                             onClick={() => setMobileSearchOpen( prev => !prev )}
                         >
                             <Search size={21} />
@@ -116,7 +116,7 @@ export default function Navbar() {
                         <Link
                             href="/account"
                             aria-label="Wishlist"
-                            className="text-neutral-700 transition-colors dark:text-neutral-200 hover:text-blue-600"
+                            className="text-neutral-700 transition-colors dark:text-neutral-200 hover:text-primary"
                         >
                             <User size={21} className="mr-2" />
                         </Link>
