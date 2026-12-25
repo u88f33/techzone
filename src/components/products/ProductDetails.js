@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useDispatch } from "react-redux";
+import { addToCart } from "@/redux/features/cart/cartSlice"
 
 import {
   Star,
@@ -20,6 +22,8 @@ export default function ProductDetails({ product }) {
   const images = product.images?.length
     ? product.images
     : [product.thumbnail];
+
+  const dispatch = useDispatch();
 
   const [selectedImage, setSelectedImage] = useState(
     images[0]
@@ -41,6 +45,13 @@ export default function ProductDetails({ product }) {
     setQuantity((previous) =>
       Math.min(product.stock, previous + 1)
     );
+  }
+
+  const handleAddToCart = () => {
+    dispatch( addToCart({
+      ...product,
+      quantity
+    }) )
   }
 
   return (
@@ -274,6 +285,7 @@ export default function ProductDetails({ product }) {
                   text-sm font-semibold text-white transition
                   hover:bg-orange-700 disabled:cursor-not-allowed
                   disabled:opacity-50"
+                onClick={ handleAddToCart }
               >
                 <ShoppingCart size={19} />
                 Add to Cart

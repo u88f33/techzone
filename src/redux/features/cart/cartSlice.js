@@ -12,20 +12,19 @@ const cartSlice = createSlice({
     // Add product to cart
     addToCart: (state, action) => {
       const product = action.payload;
-      console.log( "Add to Cart", product );
 
       const existingProduct = state.items.find(
         (item) => item.id === product.id
       );
 
       if (existingProduct) {
-        existingProduct.quantity += product.quantity || 1;
-      } else {
-        state.items.push({
-          ...product,
-          quantity: product.quantity || 1,
-        });
-      }
+          existingProduct.quantity += product.quantity || 1;
+        } else {
+            state.items.push({
+                ...product,
+                quantity: product.quantity || 1,
+            });
+        }
     },
 
     // Remove product from cart
