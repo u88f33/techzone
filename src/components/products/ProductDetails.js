@@ -252,7 +252,7 @@ export default function ProductDetails({ product }) {
 
             </div>
 
-            <div className="max-lg:p-2 max-lg:inset-x-0 max-lg:fixed max-lg:bottom-0 max-lg:bg-neutral-50/90 max-lg:backdrop-blur-xs max-lg:m-1 max-lg:border
+            <div className="max-lg:p-2 max-lg:inset-x-0 max-lg:fixed max-lg:bottom-0 max-lg:bg-neutral-50/90 max-lg:backdrop-blur-xs max-lg:m-4 max-lg:border
             max-lg:border-neutral-300 max-lg:rounded-full">
               {/* Action Buttons */}
               <div className="mt-7 flex flex-row gap-3 max-lg:mt-0 max-lg:gap-0.5">
@@ -287,10 +287,10 @@ export default function ProductDetails({ product }) {
                 type="button"
                 disabled={product.stock <= 0}
                 className="flex flex-1 items-center justify-center
-                  gap-2 rounded-lg bg-primary px-6 py-2
+                  gap-2 rounded-lg bg-primary px-6 py-3
                   text-sm font-semibold text-white transition
                   hover:bg-orange-700 disabled:cursor-not-allowed
-                  disabled:opacity-50 max-sm:px-3 max-lg:rounded-e-full"
+                  disabled:opacity-50 max-sm:px-3 max-lg:py-2 max-lg:rounded-e-full"
                 onClick={ handleAddToCart }
               >
                 <ShoppingCart size={19} />
