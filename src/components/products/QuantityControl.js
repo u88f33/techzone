@@ -25,13 +25,13 @@ function QuantityControl({
                     aria-label="Decrease quantity"
                     className="p-3 transition
                     hover:bg-neutral-100 disabled:opacity-40
-                    dark:text-neutral-300 dark:hover:bg-neutral-800"
+                    dark:text-neutral-300 dark:hover:bg-neutral-800 max-lg:p-2"
                 >
                 <Minus size={16} />
                 </button>
 
                 <span className="min-w-10 text-center text-sm
-                font-semibold">
+                font-semibold max-lg:min-w-8">
                     {quantity}
                 </span>
 
@@ -42,7 +42,7 @@ function QuantityControl({
                     aria-label="Increase quantity"
                     className="p-3 transition
                     hover:bg-neutral-100 disabled:opacity-40
-                    dark:text-neutral-300 dark:hover:bg-neutral-800"
+                    dark:text-neutral-300 dark:hover:bg-neutral-800 max-lg:p-2"
                 >
                 <Plus size={16} />
                 </button>

@@ -252,10 +252,10 @@ export default function ProductDetails({ product }) {
 
             </div>
 
-            <div className="max-lg:p-2 max-lg:inset-x-0 max-lg:fixed max-lg:bottom-0 max-lg:bg-neutral-50/90 max-lg:backdrop-blur-xs max-lg:m-4 max-lg:border
-            max-lg:border-neutral-300 max-lg:rounded-full">
+            <div className="max-lg:p-2 max-lg:inset-x-0 max-lg:fixed max-lg:bottom-0 max-lg:bg-white max-lg:backdrop-blur-xs max-lg:m-4 max-lg:border
+            max-lg:border-neutral-300 max-lg:rounded-lg">
               {/* Action Buttons */}
-              <div className="mt-7 flex flex-row gap-3 max-lg:mt-0 max-lg:gap-0.5">
+              <div className="mt-7 flex flex-row gap-3 max-lg:mt-0 max-lg:gap-1">
 
               <button
                 type="button"
@@ -265,10 +265,24 @@ export default function ProductDetails({ product }) {
                   text-sm font-semibold text-neutral-700 transition
                   hover:border-red-300 hover:text-red-500
                   dark:border-neutral-700 dark:text-neutral-300 max-lg:px-2
-                  max-lg:rounded-s-full max-lg:border max-lg:border-red-500 max-lg:text-red-500 max-lg:w-15"
+                  max-lg:rounded-lg max-lg:border max-lg:border-red-500 max-lg:text-red-500 max-lg:w-15"
               >
                 <Heart size={19} />
                 <span className="max-lg:hidden">Wishlist</span>
+              </button>
+
+              <button
+                type="button"
+                disabled={product.stock <= 0}
+                className="flex flex-1 items-center justify-center
+                  gap-2 rounded-lg bg-primary px-6 py-3
+                  text-sm font-semibold text-white transition
+                  hover:bg-orange-700 disabled:cursor-not-allowed
+                  disabled:opacity-50 max-sm:px-3 max-lg:py-2 max-lg:rounded-lg"
+                onClick={ handleAddToCart }
+              >
+                <ShoppingCart size={19} />
+                Add to Cart
               </button>
 
               {/** 
@@ -280,22 +294,9 @@ export default function ProductDetails({ product }) {
                 decreaseQuantity={decreaseQuantity}
                 quantity={quantity}
                 stock={product.stock}
-                QtyCtrlBtnContainer={`bg-secondary text-white lg:hidden inline-flex items-center justify-center`}
+                QtyCtrlBtnContainer={`bg-secondary text-white lg:hidden 
+                  flex items-center justify-center rounded-lg`}
               />
-
-              <button
-                type="button"
-                disabled={product.stock <= 0}
-                className="flex flex-1 items-center justify-center
-                  gap-2 rounded-lg bg-primary px-6 py-3
-                  text-sm font-semibold text-white transition
-                  hover:bg-orange-700 disabled:cursor-not-allowed
-                  disabled:opacity-50 max-sm:px-3 max-lg:py-2 max-lg:rounded-e-full"
-                onClick={ handleAddToCart }
-              >
-                <ShoppingCart size={19} />
-                Add to Cart
-              </button>
 
 
               </div>
