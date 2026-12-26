@@ -17,6 +17,7 @@ import {
   Minus,
   Plus,
 } from "lucide-react";
+import QuantityControl from "./QuantityControl";
 
 export default function ProductDetails({ product }) {
   const images = product.images?.length
@@ -222,88 +223,82 @@ export default function ProductDetails({ product }) {
 
             </div>
 
+            
             {/* Quantity */}
-            <div className="mt-6">
+            <div className="mt-6 max-lg:hidden">
 
               <p className="mb-3 text-sm font-semibold
                 text-neutral-900 dark:text-white">
                 Quantity
               </p>
 
-              <div className="flex items-center gap-3">
+              {/** 
+               * Quantity Control Buttons for screens Which are bigger than 1024 px. 
+              */}
+              <QuantityControl 
+                increaseQuantity={increaseQuantity}
+                decreaseQuantity={decreaseQuantity}
+                quantity={quantity}
+                stock={product.stock}
+                QtyCtrlBtnContainer={`inline-flex items-center justify-between border 
+                  border-neutral-400 overflow-hidden rounded-lg dark:border-neutral-700
+                  w-35`}
+              />
 
-                <div className="flex items-center overflow-hidden
-                  rounded-lg border border-neutral-200
-                  dark:border-neutral-700">
-
-                  <button
-                    type="button"
-                    onClick={decreaseQuantity}
-                    disabled={quantity <= 1}
-                    aria-label="Decrease quantity"
-                    className="p-3 text-neutral-600 transition
-                    hover:bg-neutral-100 disabled:opacity-40
-                    dark:text-neutral-300 dark:hover:bg-neutral-800"
-                  >
-                    <Minus size={16} />
-                  </button>
-
-                  <span className="min-w-10 text-center text-sm
-                    font-semibold text-neutral-900 dark:text-white">
-                    {quantity}
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={increaseQuantity}
-                    disabled={quantity >= product.stock}
-                    aria-label="Increase quantity"
-                    className="p-3 text-neutral-600 transition
-                    hover:bg-neutral-100 disabled:opacity-40
-                    dark:text-neutral-300 dark:hover:bg-neutral-800"
-                  >
-                    <Plus size={16} />
-                  </button>
-
-                </div>
-
-                <span className="text-xs text-neutral-500 dark:text-neutral-400">
+              <span className="text-xs text-neutral-500 block dark:text-neutral-400">
                   {product.stock} available
-                </span>
+              </span>
+              
 
-              </div>
             </div>
 
-            {/* Action Buttons */}
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <div className="max-lg:p-2 max-lg:inset-x-0 max-lg:fixed max-lg:bottom-0 max-lg:bg-neutral-50/90 max-lg:backdrop-blur-xs max-lg:m-1 max-lg:border
+            max-lg:border-neutral-300 max-lg:rounded-full">
+              {/* Action Buttons */}
+              <div className="mt-7 flex flex-row gap-3 max-lg:mt-0 max-lg:gap-0.5">
+
+              <button
+                type="button"
+                aria-label="Add to wishlist"
+                className="flex items-center justify-center gap-2
+                  rounded-lg border border-neutral-900 px-6 py-2
+                  text-sm font-semibold text-neutral-700 transition
+                  hover:border-red-300 hover:text-red-500
+                  dark:border-neutral-700 dark:text-neutral-300 max-lg:px-2
+                  max-lg:rounded-s-full max-lg:border max-lg:border-red-500 max-lg:text-red-500 max-lg:w-15"
+              >
+                <Heart size={19} />
+                <span className="max-lg:hidden">Wishlist</span>
+              </button>
+
+              {/** 
+               * Quantity Control Buttons for screens Which are smaller than or
+               * equal to 1024 px. 
+              */}
+              <QuantityControl 
+                increaseQuantity={increaseQuantity}
+                decreaseQuantity={decreaseQuantity}
+                quantity={quantity}
+                stock={product.stock}
+                QtyCtrlBtnContainer={`bg-secondary text-white lg:hidden inline-flex items-center justify-center`}
+              />
 
               <button
                 type="button"
                 disabled={product.stock <= 0}
                 className="flex flex-1 items-center justify-center
-                  gap-2 rounded-lg bg-primary px-6 py-3.5
+                  gap-2 rounded-lg bg-primary px-6 py-2
                   text-sm font-semibold text-white transition
                   hover:bg-orange-700 disabled:cursor-not-allowed
-                  disabled:opacity-50"
+                  disabled:opacity-50 max-sm:px-3 max-lg:rounded-e-full"
                 onClick={ handleAddToCart }
               >
                 <ShoppingCart size={19} />
                 Add to Cart
               </button>
 
-              <button
-                type="button"
-                aria-label="Add to wishlist"
-                className="flex items-center justify-center gap-2
-                  rounded-lg border border-neutral-200 px-6 py-3.5
-                  text-sm font-semibold text-neutral-700 transition
-                  hover:border-red-300 hover:text-red-500
-                  dark:border-neutral-700 dark:text-neutral-300"
-              >
-                <Heart size={19} />
-                Wishlist
-              </button>
 
+              </div>
             </div>
 
             {/* Benefits */}
