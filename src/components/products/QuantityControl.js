@@ -31,7 +31,7 @@ function QuantityControl({
                 </button>
 
                 <span className="min-w-10 text-center text-sm
-                font-semibold max-lg:min-w-8">
+                font-semibold max-lg:min-w-8 dark:text-white">
                     {quantity}
                 </span>
 

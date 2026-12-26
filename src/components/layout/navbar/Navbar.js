@@ -38,7 +38,7 @@ export default function Navbar() {
     return (
         <header className="min-w-full sticky top-0 z-50 bg-white text-neutral-200 md:px-6 border-b border-neutral-400 dark:bg-neutral-800">
 
-            <div className="container mx-auto overflow-hidden">
+            <div className="container mx-auto">
 
                 {/* Main Navbar */}
                 <div className="w-full flex h-20 items-center justify-between gap-2 max-sm:pr-3">
